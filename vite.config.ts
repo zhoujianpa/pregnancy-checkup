@@ -3,6 +3,7 @@ import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
 export default defineConfig({
+  base: '/pregnancy-checkup/',
   plugins: [
     react(),
     VitePWA({
@@ -15,7 +16,7 @@ export default defineConfig({
         background_color: '#FFF8F5',
         display: 'standalone',
         orientation: 'portrait',
-        start_url: '/',
+        start_url: '/pregnancy-checkup/',
         icons: [
           {
             src: '/icons/icon-192.svg',
