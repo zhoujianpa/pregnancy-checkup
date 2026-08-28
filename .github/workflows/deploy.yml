@@ -16,6 +16,8 @@ jobs:
 
       - run: bun install
       - run: bun run build
+        env:
+          BASE_PATH: /pregnancy-checkup/
 
       - uses: peaceiris/actions-gh-pages@v4
         with:

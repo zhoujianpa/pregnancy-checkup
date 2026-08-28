@@ -2,7 +2,7 @@
   "name": "产检助手",
   "short_name": "产检助手",
   "description": "医院产检信息查询 - 苏州市立医院母子门诊",
-  "start_url": "/pregnancy-checkup/",
+  "start_url": "/",
   "display": "standalone",
   "orientation": "portrait",
   "theme_color": "#D77757",
