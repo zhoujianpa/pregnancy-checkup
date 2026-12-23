@@ -1,4 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="80" fill="#D77757"/>
-  <text x="256" y="340" font-family="Arial,sans-serif" font-size="280" font-weight="bold" fill="white" text-anchor="middle">孕</text>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2B2668"/>
+      <stop offset="0.45" stop-color="#5E4FA8"/>
+      <stop offset="0.75" stop-color="#C77BA8"/>
+      <stop offset="1" stop-color="#FFD9A8"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="90" fill="url(#g)"/>
+  <g fill="#FFD98E" opacity="0.9">
+    <circle cx="90" cy="90" r="10"/>
+    <circle cx="422" cy="112" r="8"/>
+    <circle cx="128" cy="186" r="7"/>
+    <circle cx="388" cy="54" r="6"/>
+    <circle cx="58" cy="298" r="7"/>
+    <circle cx="450" cy="240" r="5"/>
+  </g>
+  <path d="M256 388c-73.6-49.6-128-94.4-128-150.4a68.8 68.8 0 0 1 128-32 68.8 68.8 0 0 1 128 32c0 56-54.4 100.8-128 150.4z" fill="#fff"/>
+  <text x="256" y="286" font-family="Noto Serif SC, Songti SC, SimSun, serif" font-size="76" font-weight="700" fill="#5E4FA8" text-anchor="middle">周健</text>
+  <text x="256" y="342" font-family="Noto Serif SC, Songti SC, SimSun, serif" font-size="76" font-weight="700" fill="#5E4FA8" text-anchor="middle">吴子晨</text>
 </svg>
