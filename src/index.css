@@ -556,3 +556,270 @@ button { font-family: inherit; }
 .venue-map-link:active {
   background: rgba(255, 255, 255, 0.34);
 }
+
+/* ============ 结婚倒计时 ============ */
+.countdown {
+  width: min(100%, 440px);
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 6px 18px rgba(80, 45, 120, 0.2);
+  text-align: center;
+  animation: fadeUp 0.9s 0.45s ease both;
+}
+
+.countdown-label {
+  margin: 0 0 10px;
+  font-size: 12px;
+  letter-spacing: 0.24em;
+  color: rgba(255, 240, 235, 0.78);
+}
+
+.countdown-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 6px;
+}
+
+.count-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 56px;
+}
+
+.count-num {
+  font-family: "Noto Serif SC", "Songti SC", "STSong", serif;
+  font-size: clamp(24px, 7vw, 34px);
+  font-weight: 800;
+  line-height: 1.15;
+  color: #fff;
+  text-shadow: 0 2px 0 rgba(70, 40, 110, 0.35), 0 6px 16px rgba(110, 50, 130, 0.5);
+  font-variant-numeric: tabular-nums;
+}
+
+.count-name {
+  margin-top: 2px;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: rgba(255, 240, 235, 0.72);
+}
+
+.count-colon {
+  font-size: clamp(18px, 5vw, 24px);
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1.2;
+  text-shadow: 0 0 10px rgba(255, 217, 142, 0.7);
+}
+
+.countdown-done {
+  margin: 0;
+  font-size: clamp(16px, 4.4vw, 22px);
+  letter-spacing: 0.14em;
+  color: #fff;
+  text-shadow: 0 2px 12px rgba(90, 40, 120, 0.55);
+}
+
+/* ============ 祝福留言 ============ */
+.blessing {
+  width: min(100%, 440px);
+  padding: 16px 18px 18px;
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 6px 18px rgba(80, 45, 120, 0.2);
+  animation: fadeUp 0.9s 0.65s ease both;
+}
+
+.blessing-title {
+  margin: 0 0 12px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: #fff;
+  text-shadow: 0 2px 10px rgba(90, 40, 120, 0.5);
+}
+
+.blessing-title .spark {
+  color: var(--gold);
+  font-size: 0.8em;
+  margin: 0 0.3em;
+}
+
+.blessing-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.blessing-input,
+.blessing-textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.92);
+  color: #3a2b55;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+}
+
+.blessing-textarea {
+  resize: vertical;
+  min-height: 72px;
+  line-height: 1.5;
+}
+
+.blessing-input:focus,
+.blessing-textarea:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px rgba(255, 217, 142, 0.4);
+}
+
+.blessing-submit {
+  align-self: flex-end;
+  padding: 9px 24px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, #ff9bb0, #f08a7a);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(200, 80, 100, 0.4);
+}
+
+.blessing-submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.blessing-list {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.blessing-item {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.blessing-item-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.blessing-item-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.blessing-item-time {
+  font-size: 11px;
+  color: rgba(255, 240, 235, 0.6);
+}
+
+.blessing-item-msg {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #fff3ea;
+  word-break: break-word;
+}
+
+/* ============ 照片墙 ============ */
+.photo-wall {
+  width: min(100%, 440px);
+  padding: 16px 14px 18px;
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 6px 18px rgba(80, 45, 120, 0.2);
+  animation: fadeUp 1s ease both;
+}
+
+.photo-wall-title {
+  margin: 0 0 14px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: #fff;
+  text-shadow: 0 2px 10px rgba(90, 40, 120, 0.5);
+}
+.photo-wall-title .spark {
+  color: var(--gold);
+  font-size: 0.8em;
+  margin: 0 0.3em;
+}
+
+.photo-wall-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.photo-wall-item {
+  margin: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 8px 22px rgba(60, 30, 100, 0.4);
+  transition: transform 0.3s ease;
+}
+
+.photo-wall-item:nth-child(odd) {
+  transform: rotate(-1.2deg);
+}
+.photo-wall-item:nth-child(even) {
+  transform: rotate(1.2deg);
+}
+.photo-wall-item:hover {
+  transform: rotate(0deg) scale(1.03);
+  z-index: 1;
+}
+
+.photo-wall-item img {
+  display: block;
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+}
+
+/* 每 4 张中的部分做成横幅样式，增加错落感 */
+.photo-wall-item-0:nth-child(4n + 1) {
+  grid-column: span 2;
+}
+.photo-wall-item-0:nth-child(4n + 1) img {
+  height: 210px;
+}
+
+@media (max-width: 380px) {
+  .photo-wall-item img { height: 140px; }
+  .photo-wall-item-0:nth-child(4n + 1) img { height: 170px; }
+}

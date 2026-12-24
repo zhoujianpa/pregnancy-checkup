@@ -12,7 +12,7 @@ export default defineConfig({
       manifest: {
         name: '周健 ♥ 吴子晨 · 结婚请帖',
         short_name: '结婚请帖',
-        description: '周健 & 吴子晨 · 2026年10月2日 · 我们要结婚啦',
+        description: '周健 & 吴子晨 · 2027年1月2日 · 我们要结婚啦',
         theme_color: '#5E4FA8',
         background_color: '#2B2668',
         display: 'standalone',
