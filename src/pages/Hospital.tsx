@@ -1,3 +1,4 @@
+import invitePhoto from '../../public/images/invite.jpg';
 import { useNavigate } from 'react-router-dom';
 
 const details = [
@@ -51,7 +52,7 @@ export default function Hospital() {
 
         <section className="invite-photo-frame detail-photo">
           <img
-            src="/images/invite.jpg"
+            src={invitePhoto}
             alt="周健与吴子晨的结婚请帖"
             loading="lazy"
           />

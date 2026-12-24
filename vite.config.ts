@@ -3,7 +3,8 @@ import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
 export default defineConfig({
-  base: process.env.BASE_PATH || '/',
+  // GitHub Pages 子路径：https://zhoujianpa.github.io/pregnancy-checkup/
+  base: '/pregnancy-checkup/',
   plugins: [
     react(),
     VitePWA({
@@ -16,15 +17,16 @@ export default defineConfig({
         background_color: '#2B2668',
         display: 'standalone',
         orientation: 'portrait',
-        start_url: process.env.BASE_PATH || '/',
+        start_url: '/pregnancy-checkup/',
+        scope: '/pregnancy-checkup/',
         icons: [
           {
-            src: '/icons/icon-192.svg',
+            src: 'icons/icon-192.svg',
             sizes: '192x192',
             type: 'image/svg+xml',
           },
           {
-            src: '/icons/icon-512.svg',
+            src: 'icons/icon-512.svg',
             sizes: '512x512',
             type: 'image/svg+xml',
           },

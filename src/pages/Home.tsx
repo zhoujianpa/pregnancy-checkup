@@ -1,3 +1,4 @@
+import invitePhoto from '../../public/images/invite.jpg';
 import { Link } from 'react-router-dom';
 
 const quickFacts = [
@@ -78,7 +79,7 @@ export default function Home() {
           <span className="frame-corner bl" aria-hidden="true">✧</span>
           <span className="frame-corner br" aria-hidden="true">✦</span>
           <img
-            src="/images/invite.jpg"
+            src={invitePhoto}
             alt="周健与吴子晨的结婚请帖"
             loading="eager"
           />
