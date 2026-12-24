@@ -1,5 +1,4 @@
 import invitePhoto from '../../public/images/invite.jpg';
-import { Link } from 'react-router-dom';
 import Countdown from '../components/Countdown';
 import BlessingWall from '../components/BlessingWall';
 
@@ -130,9 +129,6 @@ export default function Home() {
         <footer className="invite-foot">
           <p className="expect">敬请期待</p>
           <p className="gratitude">— 感谢你的见证与祝福 —</p>
-          <Link to="/detail" className="invite-more">
-            查看详情 →
-          </Link>
         </footer>
       </main>
     </div>
