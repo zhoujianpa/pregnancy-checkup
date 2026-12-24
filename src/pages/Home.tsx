@@ -1,10 +1,12 @@
 import invitePhoto from '../../public/images/invite.jpg';
 import { Link } from 'react-router-dom';
+import Countdown from '../components/Countdown';
+import BlessingWall from '../components/BlessingWall';
 
 const quickFacts = [
   { icon: '🎀', label: '新郎', value: '周健' },
   { icon: '🌷', label: '新娘', value: '吴子晨' },
-  { icon: '📅', label: '日期', value: '2026.10.02' },
+  { icon: '📅', label: '日期', value: '2027.01.02' },
   { icon: '💌', label: '寄语', value: '敬请期待' },
 ];
 
@@ -68,9 +70,12 @@ export default function Home() {
 
         {/* 日期 */}
         <div className="date-pill">
-          <span className="date-day">2026.10.02</span>
+          <span className="date-day">2027.01.02</span>
           <span className="date-label">敬请期待</span>
         </div>
+
+        {/* 结婚倒计时 */}
+        <Countdown />
 
         {/* 请帖照片 */}
         <figure className="invite-photo-frame">
@@ -117,6 +122,9 @@ export default function Home() {
             <span aria-hidden="true">🗺️</span> 打开地图导航前往
           </a>
         </section>
+
+        {/* 祝福留言 */}
+        <BlessingWall />
 
         {/* 底部寄语 */}
         <footer className="invite-foot">

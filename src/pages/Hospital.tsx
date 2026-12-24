@@ -1,16 +1,17 @@
 import invitePhoto from '../../public/images/invite.jpg';
 import { useNavigate } from 'react-router-dom';
+import PhotoWall from '../components/PhotoWall';
 
 const details = [
   { label: '新郎', value: '周健' },
   { label: '新娘', value: '吴子晨' },
-  { label: '结婚日期', value: '2026年10月2日' },
+  { label: '结婚日期', value: '2027年1月2日' },
   { label: '婚礼地点', value: '福地豪都大酒店4楼豪都厅' },
 ];
 
 const timeline = [
   { icon: '💌', title: '收到请帖', desc: '谢谢你收到这份心意' },
-  { icon: '💍', title: '见证誓言', desc: '2026.10.02 一起见证' },
+  { icon: '💍', title: '见证誓言', desc: '2027.01.02 一起见证' },
   { icon: '🎉', title: '举杯同庆', desc: '敬请期待' },
 ];
 
@@ -25,7 +26,7 @@ export default function Hospital() {
         </button>
         <p className="kicker">OUR DAY</p>
         <h1 className="invite-title small">周健 &amp; 吴子晨</h1>
-        <p className="invite-sub">2026.10.02 · 敬请期待</p>
+        <p className="invite-sub">2027.01.02 · 敬请期待</p>
       </header>
 
       <main className="invite-main">
@@ -49,6 +50,8 @@ export default function Hospital() {
             </div>
           ))}
         </section>
+
+        <PhotoWall />
 
         <section className="invite-photo-frame detail-photo">
           <img
