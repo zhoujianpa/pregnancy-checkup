@@ -1,86 +1,132 @@
+import invitePhoto from '../../public/images/invite.jpg';
 import { Link } from 'react-router-dom';
-import { hospitals } from '../data/hospitals';
-import BottomNav from '../components/BottomNav';
+
+const quickFacts = [
+  { icon: '🎀', label: '新郎', value: '周健' },
+  { icon: '🌷', label: '新娘', value: '吴子晨' },
+  { icon: '📅', label: '日期', value: '2026.10.02' },
+  { icon: '💌', label: '寄语', value: '敬请期待' },
+];
+
+const VENUE = '江苏淮安市福地豪都大酒店4楼豪都厅';
+const MAP_SEARCH = 'https://uri.amap.com/search?keyword=' +
+  encodeURIComponent('淮安市福地豪都大酒店') +
+  '&city=' + encodeURIComponent('淮安') +
+  '&view=map';
+
+const stars = [
+  { left: '8%', top: '6%', w: 2, d: '0s' },
+  { left: '22%', top: '12%', w: 3, d: '.6s' },
+  { left: '38%', top: '4%', w: 2, d: '1.2s' },
+  { left: '55%', top: '9%', w: 3, d: '.3s' },
+  { left: '72%', top: '5%', w: 2, d: '1.8s' },
+  { left: '88%', top: '14%', w: 3, d: '.9s' },
+  { left: '14%', top: '22%', w: 2, d: '2.1s' },
+  { left: '48%', top: '18%', w: 2, d: '1.5s' },
+  { left: '80%', top: '24%', w: 2, d: '.2s' },
+  { left: '64%', top: '30%', w: 2, d: '2.6s' },
+];
 
 export default function Home() {
   return (
-    <div className="page">
-      <header className="header">
-        <h1>产检助手</h1>
-        <p className="subtitle">医院产检信息查询</p>
+    <div className="page invite-page">
+      {/* 星空 / 流星 / 云层 / 樱花 —— 全部纯 CSS 装饰 */}
+      <div className="sky" aria-hidden="true">
+        {stars.map((s, i) => (
+          <span
+            key={i}
+            className="star"
+            style={{ left: s.left, top: s.top, width: s.w, height: s.w, animationDelay: s.d }}
+          />
+        ))}
+        <span className="shooting" />
+        <span className="cloud cloud-a" />
+        <span className="cloud cloud-b" />
+        <span className="petal petal-a" aria-hidden="true">❀</span>
+        <span className="petal petal-b" aria-hidden="true">✿</span>
+        <span className="petal petal-c" aria-hidden="true">❁</span>
+        <span className="petal petal-d" aria-hidden="true">✾</span>
+      </div>
+
+      <header className="invite-header">
+        <p className="kicker">WEDDING INVITATION</p>
+        <h1 className="invite-title">
+          <span className="spark">✦</span>
+          我们结婚啦
+          <span className="spark">✧</span>
+        </h1>
+        <p className="invite-sub">我们要结婚啦 ♡</p>
       </header>
 
-      <main className="main">
-        <section className="section">
-          <h2 className="section-title">已收录医院</h2>
-          {hospitals.map((hospital) => (
-            <Link
-              key={hospital.id}
-              to={`/hospital/${hospital.id}`}
-              className="hospital-card"
-            >
-              <div className="hospital-card-header">
-                <span className="hospital-level">{hospital.level}</span>
-                <span className="hospital-name">{hospital.name}</span>
+      <main className="invite-main">
+        {/* 新人 */}
+        <section className="names">
+          <span className="name">周健</span>
+          <span className="heart" aria-hidden="true">♥</span>
+          <span className="name">吴子晨</span>
+        </section>
+
+        {/* 日期 */}
+        <div className="date-pill">
+          <span className="date-day">2026.10.02</span>
+          <span className="date-label">敬请期待</span>
+        </div>
+
+        {/* 请帖照片 */}
+        <figure className="invite-photo-frame">
+          <span className="frame-corner tl" aria-hidden="true">✦</span>
+          <span className="frame-corner tr" aria-hidden="true">✧</span>
+          <span className="frame-corner bl" aria-hidden="true">✧</span>
+          <span className="frame-corner br" aria-hidden="true">✦</span>
+          <img
+            src={invitePhoto}
+            alt="周健与吴子晨的结婚请帖"
+            loading="eager"
+          />
+          <figcaption className="frame-tag">我们的请帖</figcaption>
+        </figure>
+
+        {/* 信息小卡 */}
+        <section className="fact-grid">
+          {quickFacts.map((fact) => (
+            <div className="fact-card" key={fact.label}>
+              <span className="fact-icon" aria-hidden="true">{fact.icon}</span>
+              <div className="fact-body">
+                <span className="fact-label">{fact.label}</span>
+                <span className="fact-value">{fact.value}</span>
               </div>
-              <p className="hospital-desc">{hospital.description}</p>
-              <div className="hospital-tags">
-                {hospital.departments.slice(0, 4).map((dept) => (
-                  <span key={dept} className="tag">{dept}</span>
-                ))}
-                {hospital.departments.length > 4 && (
-                  <span className="tag tag-more">+{hospital.departments.length - 4}</span>
-                )}
-              </div>
-              <div className="hospital-card-footer">
-                <span>{hospital.address}</span>
-                <span className="arrow">查看详情 →</span>
-              </div>
-            </Link>
+            </div>
           ))}
         </section>
 
-        <section className="section">
-          <h2 className="section-title">孕期产检速查</h2>
-          <div className="quick-timeline">
-            {[
-              { week: '6-10周', title: '早孕确认', icon: '🔍' },
-              { week: '11-13周', title: 'NT + 建卡', icon: '📋' },
-              { week: '15-19周', title: '唐氏筛查', icon: '🧬' },
-              { week: '20-24周', title: '大排畸', icon: '👶' },
-              { week: '24-28周', title: '糖耐量', icon: '🩸' },
-              { week: '28-37周', title: '孕晚期监护', icon: '💗' },
-              { week: '37-40周', title: '产前准备', icon: '🏥' },
-            ].map((item) => (
-              <div key={item.week} className="timeline-item">
-                <span className="timeline-icon">{item.icon}</span>
-                <div className="timeline-content">
-                  <span className="timeline-week">{item.week}</span>
-                  <span className="timeline-title">{item.title}</span>
-                </div>
-              </div>
-            ))}
+        {/* 婚礼地点 + 地图 */}
+        <section className="venue-card">
+          <div className="venue-head">
+            <span className="venue-icon" aria-hidden="true">📍</span>
+            <div className="venue-body">
+              <span className="venue-label">婚礼地点</span>
+              <p className="venue-address">{VENUE}</p>
+            </div>
           </div>
+          <a
+            className="venue-map-link"
+            href={MAP_SEARCH}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span aria-hidden="true">🗺️</span> 打开地图导航前往
+          </a>
         </section>
 
-        <section className="section">
-          <h2 className="section-title">关于产检助手</h2>
-          <div className="about-card">
-            <p>产检助手帮助准妈妈们查询各医院产检信息，包括：</p>
-            <ul>
-              <li>孕期各阶段检查项目和时间节点</li>
-              <li>医院建卡流程和所需材料</li>
-              <li>预约挂号方式和联系方式</li>
-              <li>产检费用和注意事项</li>
-            </ul>
-            <p className="about-note">
-              目前收录苏州市立医院（母子门诊）信息，后续会逐步增加更多医院。
-            </p>
-          </div>
-        </section>
+        {/* 底部寄语 */}
+        <footer className="invite-foot">
+          <p className="expect">敬请期待</p>
+          <p className="gratitude">— 感谢你的见证与祝福 —</p>
+          <Link to="/detail" className="invite-more">
+            查看详情 →
+          </Link>
+        </footer>
       </main>
-
-      <BottomNav />
     </div>
   );
 }

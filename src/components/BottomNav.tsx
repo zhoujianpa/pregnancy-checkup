@@ -6,23 +6,20 @@ export default function BottomNav() {
   const isHome = location.pathname === '/';
 
   return (
-    <nav className="bottom-nav">
+    <nav className="bottom-nav invite-bottom-nav">
       <button
         className={`nav-item ${isHome ? 'active' : ''}`}
         onClick={() => navigate('/')}
       >
-        <span className="nav-icon">🏠</span>
-        <span className="nav-label">首页</span>
+        <span className="nav-icon">💌</span>
+        <span className="nav-label">请帖</span>
       </button>
       <button
         className={`nav-item ${!isHome ? 'active' : ''}`}
-        onClick={() => {
-          if (!isHome) return;
-          navigate('/hospital/suzhou-maternal');
-        }}
+        onClick={() => navigate('/detail')}
       >
-        <span className="nav-icon">🏥</span>
-        <span className="nav-label">产检信息</span>
+        <span className="nav-icon">💍</span>
+        <span className="nav-label">详情</span>
       </button>
     </nav>
   );

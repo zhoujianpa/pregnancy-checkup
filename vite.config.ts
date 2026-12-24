@@ -3,28 +3,30 @@ import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
 export default defineConfig({
-  base: process.env.BASE_PATH || '/',
+  // GitHub Pages 子路径：https://zhoujianpa.github.io/pregnancy-checkup/
+  base: '/pregnancy-checkup/',
   plugins: [
     react(),
     VitePWA({
       registerType: 'autoUpdate',
       manifest: {
-        name: '产检助手',
-        short_name: '产检助手',
-        description: '医院产检信息查询',
-        theme_color: '#D77757',
-        background_color: '#FFF8F5',
+        name: '周健 ♥ 吴子晨 · 结婚请帖',
+        short_name: '结婚请帖',
+        description: '周健 & 吴子晨 · 2026年10月2日 · 我们要结婚啦',
+        theme_color: '#5E4FA8',
+        background_color: '#2B2668',
         display: 'standalone',
         orientation: 'portrait',
-        start_url: process.env.BASE_PATH || '/',
+        start_url: '/pregnancy-checkup/',
+        scope: '/pregnancy-checkup/',
         icons: [
           {
-            src: '/icons/icon-192.svg',
+            src: 'icons/icon-192.svg',
             sizes: '192x192',
             type: 'image/svg+xml',
           },
           {
-            src: '/icons/icon-512.svg',
+            src: 'icons/icon-512.svg',
             sizes: '512x512',
             type: 'image/svg+xml',
           },

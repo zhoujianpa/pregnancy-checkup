@@ -1,150 +1,68 @@
-import { useParams, useNavigate } from 'react-router-dom';
-import type { HospitalCheckup } from '../types';
-import { suzhouMaternal } from '../data/suzhou-maternal';
-import BottomNav from '../components/BottomNav';
+import invitePhoto from '../../public/images/invite.jpg';
+import { useNavigate } from 'react-router-dom';
 
-const dataMap: Record<string, HospitalCheckup> = {
-  'suzhou-maternal': suzhouMaternal,
-};
+const details = [
+  { label: '新郎', value: '周健' },
+  { label: '新娘', value: '吴子晨' },
+  { label: '结婚日期', value: '2026年10月2日' },
+  { label: '婚礼地点', value: '福地豪都大酒店4楼豪都厅' },
+];
+
+const timeline = [
+  { icon: '💌', title: '收到请帖', desc: '谢谢你收到这份心意' },
+  { icon: '💍', title: '见证誓言', desc: '2026.10.02 一起见证' },
+  { icon: '🎉', title: '举杯同庆', desc: '敬请期待' },
+];
 
 export default function Hospital() {
-  const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const data = id ? dataMap[id] : undefined;
-
-  if (!data) {
-    return (
-      <div className="page">
-        <div className="empty-state">
-          <h2>医院信息未找到</h2>
-          <button className="btn" onClick={() => navigate('/')}>返回首页</button>
-        </div>
-      </div>
-    );
-  }
 
   return (
-    <div className="page">
-      <header className="header header-detail">
-        <button className="back-btn" onClick={() => navigate('/')}>← 返回</button>
-        <h1>{data.hospitalName}</h1>
-        <p className="subtitle">更新于 {data.lastUpdated}</p>
+    <div className="page invite-detail">
+      <header className="invite-header detail-header">
+        <button className="back-btn" onClick={() => navigate('/')}>
+          ← 返回
+        </button>
+        <p className="kicker">OUR DAY</p>
+        <h1 className="invite-title small">周健 &amp; 吴子晨</h1>
+        <p className="invite-sub">2026.10.02 · 敬请期待</p>
       </header>
 
-      <main className="main">
-        {/* Registration */}
-        <section className="section">
-          <h2 className="section-title">预约挂号</h2>
-          <div className="info-card">
-            <div className="info-row">
-              <span className="info-label">预约电话</span>
-              <a href={`tel:${data.registration.phone}`} className="info-value link">
-                {data.registration.phone}
-              </a>
+      <main className="invite-main">
+        <section className="info-card invite-info">
+          {details.map((item) => (
+            <div className="info-row" key={item.label}>
+              <span className="info-label">{item.label}</span>
+              <span className="info-value">{item.value}</span>
             </div>
-            <div className="info-row">
-              <span className="info-label">预约方式</span>
-              <div className="info-tags">
-                {data.registration.methods.map((m) => (
-                  <span key={m} className="tag tag-green">{m}</span>
-                ))}
-              </div>
-            </div>
-            <div className="info-row">
-              <span className="info-label">推荐平台</span>
-              <div className="info-list">
-                {data.registration.platforms.map((p) => (
-                  <span key={p} className="info-item">{p}</span>
-                ))}
-              </div>
-            </div>
-            <p className="info-tip">💡 {data.registration.tips}</p>
-          </div>
+          ))}
         </section>
 
-        {/* Cost */}
-        <section className="section">
-          <h2 className="section-title">产检费用</h2>
-          <div className="info-card">
-            <div className="cost-amount">
-              <span className="cost-number">¥{data.cost.packageFee.toLocaleString()}</span>
-              <span className="cost-unit">套餐费</span>
-            </div>
-            <p className="info-tip">{data.cost.description}</p>
-          </div>
-        </section>
-
-        {/* Checkup Schedule */}
-        <section className="section">
-          <h2 className="section-title">产检时间表</h2>
-          <div className="checkup-timeline">
-            {data.checkupSchedule.map((checkup, index) => (
-              <div key={checkup.week} className="checkup-card">
-                <div className="checkup-header">
-                  <div className="checkup-week-badge">
-                    <span className="week-num">{index + 1}</span>
-                  </div>
-                  <div className="checkup-meta">
-                    <span className="checkup-week">{checkup.week}</span>
-                    <span className="checkup-title">{checkup.title}</span>
-                  </div>
-                  {checkup.fasting && <span className="fasting-badge">需空腹</span>}
-                </div>
-                <ul className="checkup-items">
-                  {checkup.items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-                {checkup.notes && (
-                  <div className="checkup-notes">
-                    <span className="notes-icon">📝</span>
-                    <span>{checkup.notes}</span>
-                  </div>
-                )}
+        <section className="invite-timeline">
+          {timeline.map((step) => (
+            <div className="timeline-item invite-step" key={step.title}>
+              <span className="timeline-icon" aria-hidden="true">{step.icon}</span>
+              <div className="timeline-content">
+                <span className="timeline-week">{step.title}</span>
+                <span className="timeline-title">{step.desc}</span>
               </div>
-            ))}
-          </div>
+            </div>
+          ))}
         </section>
 
-        {/* Location */}
-        <section className="section">
-          <h2 className="section-title">就诊地址</h2>
-          <div className="info-card">
-            <div className="info-row">
-              <span className="info-label">地址</span>
-              <span className="info-value">{data.location.address}</span>
-            </div>
-            <div className="info-row">
-              <span className="info-label">楼栋</span>
-              <span className="info-value">{data.location.building}</span>
-            </div>
-            <div className="info-row">
-              <span className="info-label">楼层</span>
-              <span className="info-value">{data.location.floor}</span>
-            </div>
-            <div className="info-row">
-              <span className="info-label">交通</span>
-              <span className="info-value">{data.location.transport}</span>
-            </div>
-          </div>
+        <section className="invite-photo-frame detail-photo">
+          <img
+            src={invitePhoto}
+            alt="周健与吴子晨的结婚请帖"
+            loading="lazy"
+          />
         </section>
 
-        {/* Contacts */}
-        <section className="section">
-          <h2 className="section-title">联系方式</h2>
-          <div className="info-card">
-            {data.contacts.map((contact) => (
-              <div key={contact.department} className="contact-row">
-                <div className="contact-dept">{contact.department}</div>
-                <a href={`tel:${contact.phone}`} className="contact-phone">{contact.phone}</a>
-                <div className="contact-hours">{contact.hours}</div>
-              </div>
-            ))}
-          </div>
-        </section>
+        <footer className="invite-foot">
+          <p className="expect">敬请期待</p>
+          <p className="gratitude">— 感谢你的见证与祝福 —</p>
+        </footer>
       </main>
-
-      <BottomNav />
     </div>
   );
 }

@@ -6,7 +6,7 @@ export default function App() {
   return (
     <Routes>
       <Route path="/" element={<Home />} />
-      <Route path="/hospital/:id" element={<Hospital />} />
+      <Route path="/detail" element={<Hospital />} />
     </Routes>
   );
 }
